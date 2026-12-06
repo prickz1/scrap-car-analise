@@ -76,12 +76,15 @@ A média é sensível a valores extremos (outliers). Um anúncio com
 R$ 5.000.000 distorce a média para cima. A mediana representa
 melhor o "preço típico" de um carro no dataset.
 
-Nenhum filtro foi aplicado nos dados — os números refletem
-os dados brutos conforme coletados do OLX.
+Apenas valores impossíveis (erros de coleta) foram descartados: preço
+abaixo de R$ 1.000 e quilometragem a partir de 999.999 km (placeholders
+como 999.999, 9.999.999 e 2.147.483.647). Outliers estatísticos não foram
+removidos — os demais números refletem os dados conforme coletados do OLX.
 
 4.2 BOXPLOT — DADOS BRUTOS
 ----------------------------
-Mostra a distribuição completa de preços sem nenhum filtro.
+Mostra a distribuição completa de preços, sem remover outliers
+(só os valores impossíveis acima foram descartados).
 
 Como ler um boxplot:
   - Caixa central  : Contém 50% dos registros (entre Q1 e Q3)
@@ -186,25 +189,33 @@ antes da análise.
   - Esses registros devem ser excluídos ou investigados
 
 ------------------------------------------------------------
-5.4 EXCLUSÕES MANUAIS — SEGUNDA MATRIZ DE CORRELAÇÃO
+5.4 EXCLUSÕES MANUAIS — SEGUNDA E TERCEIRA MATRIZ DE CORRELAÇÃO
 ------------------------------------------------------------
 
 Os seguintes IDs foram excluídos manualmente da segunda matriz de
-correlação (Quilometragem sem outliers) por serem outliers confirmados
-de preço da Amarok (VOLKSWAGEN), identificados visualmente nos
-boxplots por modelo:
+correlação (Quilometragem sem outliers) e da terceira (Método Misto)
+por serem anúncios com preço absurdo para o veículo:
 
-  IDs: 79641, 159336, 794481, 79645, 76207, 76183, 79626, 79521,
-       79214, 79623, 79627, 79497, 79646, 79628, 79630, 71351,
-       64802, 79624, 79629, 79351, 79631, 79659
+  ID      Veículo               Preço        Motivo
+  62772   Fiat Ducato 2009      R$ 750.000   preço absurdo
+  62846   Fiat Mobi 2025        R$ 999.999   preço absurdo
+  211356  Hyundai H100 2001     R$ 130.000   preço absurdo
+  230087  Toyota Corolla 2023   R$ 700.000   preço absurdo
+  230122  Jeep Renegade 2016    R$ 779.000   preço digitado errado
+  229373  Nissan March 2013     R$ 375.900   preço digitado errado
+  93302   BMW iX3 2013          R$ 6.000     ano incompatível (modelo existe desde 2020)
+  93629   Ford Belina 2025      R$ 7.800     ano incompatível (modelo descontinuado)
+  93658   Acura Integra 2024    R$ 8.000     ano/preço incompatíveis (200 mil km)
 
-Critério: anúncios da Amarok cujo preço estava acima do limite
-IQR calculado exclusivamente para esse modelo (Q3 + 1,5 × IQR
-da Amarok), identificados pelo ID via hover nos gráficos.
+A mesma lista é usada nos treinos dos modelos
+(scrap-car-back/treino/preparar_dados.py).
 
 Esses registros NÃO foram removidos do banco de dados nem da
-primeira matriz — a exclusão é aplicada apenas na segunda heatmap
+primeira matriz — a exclusão é aplicada apenas nas matrizes 2 e 3
 para demonstrar o impacto desses outliers na correlação.
+
+Observação: a lista anterior (22 IDs de outra coleta) foi removida,
+pois os IDs mudaram quando o banco foi recriado.
 
 ------------------------------------------------------------
 6. PRÓXIMOS PASSOS — LIMPEZA DOS DADOS

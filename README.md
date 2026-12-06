@@ -43,7 +43,9 @@ scrap-car-analise/
 ## Análises geradas
 
 - **Estatísticas descritivas** — média, mediana, desvio padrão, percentis
-- **Boxplot de preços brutos** — distribuição completa sem filtros
+- **Boxplot de preços brutos** — distribuição completa, sem remover outliers
+
+> Antes de qualquer análise, `database.py` descarta valores impossíveis (erros de coleta): preço abaixo de R$ 1.000 e quilometragem a partir de 999.999 km. Os limites ficam em `PRECO_MINIMO` e `KM_PLACEHOLDER_MIN`.
 - **Boxplot por marca** — todas as marcas, ordenadas pela mediana
 - **Boxplot por modelo** — distribuição por modelo para 8 marcas selecionadas
 - **Boxplot por combustível, câmbio, tipo de veículo e direção**

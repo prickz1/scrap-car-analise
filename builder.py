@@ -6,17 +6,18 @@ DESCRICOES = {
         "Registros = total de valores não nulos; Média = valor médio; Desvio Padrão = o quanto os valores variam em torno da média; "
         "Mínimo/Máximo = menor e maior valor encontrado; Percentis 25%, 50% (Mediana) e 75% indicam a distribuição dos dados. "
         "<strong>Regras aplicadas:</strong> apenas registros com preço e marca preenchidos. "
-        "Nenhum filtro aplicado em quilometragem — dados brutos conforme coletados."
+        "Foram descartados valores impossíveis (erros de coleta): preço abaixo de R$ 1.000 e quilometragem a partir de 999.999 km "
+        "(como 999.999, 9.999.999 e 2.147.483.647). Outliers estatísticos <strong>não</strong> foram removidos."
     ),
     "Boxplot — Dados Brutos": (
-        "Distribuição completa de preços sem nenhum filtro. "
-        "A caixa fica comprimida à esquerda porque poucos anúncios com preços absurdos (até R$ 7 milhões) esticam o eixo, "
+        "Distribuição completa de preços, sem remover outliers (só foram descartados preços impossíveis, abaixo de R$ 1.000). "
+        "A caixa fica comprimida à esquerda porque poucos anúncios de preço muito alto (até R$ 5,3 milhões) esticam o eixo, "
         "tornando a distribuição da maioria dos carros invisível. "
         "Os pontos isolados à direita são <strong>outliers estatísticos</strong> (acima de Q3 + 1,5×IQR) — candidatos a remoção."
     ),
     "Boxplot — Quilometragem Bruta": (
-        "Distribuição completa da quilometragem sem nenhum filtro. "
-        "Evidencia a presença de valores absurdos (como 999.999.999 km) que distorcem o eixo e comprimem a caixa à esquerda. "
+        "Distribuição completa da quilometragem, sem remover outliers (os valores impossíveis a partir de 999.999 km já foram descartados). "
+        "Ainda há valores muito altos, mas plausíveis, que distorcem o eixo e comprimem a caixa à esquerda. "
         "Os pontos isolados são outliers estatísticos — candidatos a remoção ou investigação."
     ),
     "Boxplot — Quilometragem Sem Outliers": (
@@ -45,7 +46,7 @@ DESCRICOES = {
         "Role horizontalmente para ver todas. Ordenadas pela mediana de preço."
     ),
     "Matriz de Correlação — Dados Brutos": (
-        "Correlação calculada sobre todos os registros sem nenhum filtro. "
+        "Correlação calculada sobre todos os registros, sem remover outliers (apenas os valores impossíveis foram descartados). "
         "Cada célula contém um valor entre -1 e +1: vermelho = variáveis sobem juntas, azul = relação inversa, branco = sem relação. "
         "A diagonal é sempre 1.00. Correlações fracas aqui indicam que os outliers estão distorcendo os resultados. "
         "<strong>Atenção:</strong> variáveis categóricas foram convertidas para números via LabelEncoder — numeração arbitrária, interprete com cautela."

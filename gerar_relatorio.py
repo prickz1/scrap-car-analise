@@ -13,10 +13,10 @@ from builder import card_tabela, card_grafico, card_grafico_scroll, card_heatmap
 
 MARCAS = ["VOLKSWAGEN", "FIAT", "CHEVROLET", "HYUNDAI", "FORD", "TOYOTA", "RENAULT", "BYD"]
 
-# IDs excluídos manualmente da segunda matriz de correlação (Amarok outliers confirmados)
-IDS_IGNORAR_MATRIZ2 = [79641, 159336, 794481, 79645, 76207, 76183, 79626, 79521,
-                        79214, 79623, 79627, 79497, 79646, 79628, 79630, 71351,
-                        64802, 79624, 79629, 79351, 79631, 79659]
+# IDs excluídos manualmente da segunda e da terceira matriz de correlação (anúncios com preço absurdo)
+# Mesma lista usada nos treinos (scrap-car-back/treino/preparar_dados.py).
+IDS_IGNORAR_MATRIZ2 = [230087, 211356, 62772, 62846,
+                        230122, 229373, 93302, 93629, 93658]
 
 _DESC_MODELOS = (
     "Distribuição de preços para cada modelo {marca}, separado por modelo. "
