@@ -10,6 +10,17 @@ Análise Exploratória de Dados (AED) sobre anúncios de veículos coletados do 
 - Scikit-learn (LabelEncoder)
 - SQLAlchemy
 
+## Modelos pré-treinados
+
+Os arquivos `.pkl` não são versionados por excederem 100 MB. Baixe-os do Google Drive e coloque-os na pasta `modelos/` do `scrap-car-back`:
+
+| Arquivo | Descrição | Link |
+|---------|-----------|------|
+| `gb_modelo.pkl` | Modelo Geral (~396 MB) | [Download](https://drive.google.com/file/d/13tVjhvj8C2CEPrSceNQ4uyWR3fkKr5Ds/view?usp=sharing) |
+| `gb_modelo_popular.pkl` | Modelo Popular (~371 MB) | [Download](https://drive.google.com/file/d/1m6zCZdHB_ubcb7D6hcqa7lTZ629ENqCf/view?usp=sharing) |
+| `gb_encoder.pkl` | Encoder Modelo Geral | [Download](https://drive.google.com/file/d/1czEk5h6x3vvngOWAFgZucg2lydqItvxL/view?usp=sharing) |
+| `gb_encoder_popular.pkl` | Encoder Modelo Popular | [Download](https://drive.google.com/file/d/1XUDdjH8lUw7RyY-zzJhWs7bTJVMexsAE/view?usp=sharing) |
+
 ## Pré-requisitos
 
 - Python 3.14 instalado
